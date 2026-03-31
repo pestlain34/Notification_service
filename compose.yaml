@@ -35,3 +35,10 @@ services:
 volumes:
   postgres_data:
 
+networks:
+  default:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 172.30.1.0/24
+
