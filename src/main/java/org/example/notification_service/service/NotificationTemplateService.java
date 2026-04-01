@@ -1,5 +1,6 @@
 package org.example.notification_service.service;
 
+import org.example.notification_service.exception.NotFoundException;
 import org.springframework.transaction.annotation.Transactional;
 import lombok.RequiredArgsConstructor;
 import org.example.notification_service.domain.model.NotificationTemplate;
@@ -28,13 +29,13 @@ public class NotificationTemplateService {
     }
     public TemplateResponse getTemplate(UUID templateId){
         NotificationTemplate notificationTemplate = notificationTemplateRepository.findById(templateId)
-                .orElseThrow(()->new RuntimeException("Not found template"));
+                .orElseThrow(()->new NotFoundException("Not found template: " + templateId));
         return notificationTemplateMapper.toResponse(notificationTemplate);
     }
     @Transactional
     public TemplateResponse updateTemplate(UUID templateId, UpdateTemplateRequest request){
         NotificationTemplate notificationTemplate = notificationTemplateRepository.findById(templateId)
-                .orElseThrow(()->new RuntimeException("Not found template"));
+                .orElseThrow(()->new NotFoundException("Not found template: " + templateId));
         notificationTemplate.setBodyTemplate(request.getBodyTemplate());
         notificationTemplate.setSubjectTemplate(request.getSubjectTemplate());
         notificationTemplate.setName(request.getName());
@@ -50,7 +51,7 @@ public class NotificationTemplateService {
 
     public TemplateResponse deleteTemplate(UUID templateId) {
         NotificationTemplate notificationTemplate = notificationTemplateRepository.findById(templateId)
-                .orElseThrow(()->new RuntimeException("Not found template"));
+                .orElseThrow(()->new NotFoundException("Not found template: " + templateId));
         notificationTemplate.setActive(false);
         NotificationTemplate updated = notificationTemplateRepository.save(notificationTemplate);
         return notificationTemplateMapper.toResponse(updated);
