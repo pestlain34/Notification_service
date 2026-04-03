@@ -5,6 +5,7 @@ import org.example.notification_service.domain.model.NotificationStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
 
+import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
@@ -13,6 +14,9 @@ public interface NotificationRepository  extends JpaRepository<Notification, UUI
     List<Notification> findByEventId(String eventId);
     List<Notification> findByStatus(NotificationStatus status);
     List<Notification> findByEventIdAndStatus(String eventId, NotificationStatus status);
+    List<Notification> findByStatusAndNextRetryAtBefore(
+            NotificationStatus status, Instant now
+    );
 
 
 }

@@ -11,10 +11,12 @@ import org.example.notification_service.dto.event.NotificationEvent;
 import org.example.notification_service.dto.response.NotificationResponse;
 import org.example.notification_service.exception.NotFoundException;
 import org.example.notification_service.mapper.NotificationMapper;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
 import java.util.UUID;
 
 @Service
@@ -26,6 +28,8 @@ public class NotificationService {
     private final ChannelRouter channelRouter;
     private final DeliveryLogService deliveryLogService;
     private final NotificationMapper notificationMapper;
+    @Value("${notification.retry.base-delay-seconds}")
+    private long baseDelay;
     public NotificationResponse processNotification(NotificationEvent event){
         NotificationTemplate template = notificationTemplateService.callFindByName(event.getTemplateName());
         String bodyAfterRender = templateRender.render(template.getBodyTemplate(), event.getVariables());
@@ -53,6 +57,7 @@ public class NotificationService {
         }
         catch(Exception e){
             notification.setStatus(NotificationStatus.FAILED);
+            notification.setNextRetryAt(Instant.now().plusSeconds(baseDelay));
             deliveryLogService.log(notification, notification.getChannel(), NotificationStatus.FAILED,notification.getRetryCount() + 1, e.getMessage(), System.currentTimeMillis() - start);
             notificationRepository.save(notification);
             return notificationMapper.toResponse(notification);

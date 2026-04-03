@@ -22,8 +22,8 @@ public class ChannelRouter {
                         Function.identity()
                 ));
     }
-    public NotificationSender dispatch(Notification event){
-        NotificationSender sender = senders.get(event.getChannel());
+    public NotificationSender dispatch(Notification entity){
+        NotificationSender sender = senders.get(entity.getChannel());
         return sender;
     }
 }
