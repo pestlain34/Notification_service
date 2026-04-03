@@ -15,5 +15,4 @@ public class CreateTemplateRequest {
     private NotificationChannel channel;
     private String subjectTemplate;
     private String bodyTemplate;
-    private boolean active;
 }

@@ -56,4 +56,8 @@ public class NotificationTemplateService {
         NotificationTemplate updated = notificationTemplateRepository.save(notificationTemplate);
         return notificationTemplateMapper.toResponse(updated);
     }
+    public NotificationTemplate callFindByName(String name){
+        return notificationTemplateRepository.findByName(name)
+                .orElseThrow(()-> new NotFoundException("Not found template"));
+    }
 }

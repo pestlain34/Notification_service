@@ -19,6 +19,7 @@ public class NotificationTemplateMapper {
                 .bodyTemplate(entity.getBodyTemplate())
                 .createdAt(entity.getCreatedAt())
                 .updatedAt(entity.getUpdatedAt())
+                .active(true)
                 .build();
     }
     public NotificationTemplate toEntity(CreateTemplateRequest request){
@@ -27,6 +28,7 @@ public class NotificationTemplateMapper {
                 .channel(request.getChannel())
                 .subjectTemplate(request.getSubjectTemplate())
                 .bodyTemplate(request.getBodyTemplate())
+                .active(true)
                 .build();
     }
 }
