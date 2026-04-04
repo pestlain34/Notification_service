@@ -5,5 +5,6 @@ public enum NotificationStatus {
     SENT,
     FAILED,
     PENDING_RETRY,
-    DLQ
+    DLQ,
+    RATE_LIMITED
 }

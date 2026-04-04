@@ -1,5 +1,6 @@
 package org.example.notification_service.api;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.data.domain.Page;
 import org.springframework.web.bind.annotation.RequestBody;
 import jakarta.validation.Valid;
@@ -17,6 +18,10 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/api/v1/templates")
 @RequiredArgsConstructor
+@Tag(
+        name= "NotificationsTemplate",
+        description = "Управление шаблонами уведомлений"
+)
 public class NotificationTemplateController {
     private final NotificationTemplateService notificationTemplateService;
 
@@ -54,6 +59,5 @@ public class NotificationTemplateController {
         TemplateResponse response = notificationTemplateService.deleteTemplate(id);
         return ResponseEntity.ok(response);
     }
-
 
 }

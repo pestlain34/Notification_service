@@ -10,6 +10,7 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 import java.time.Instant;
+import java.util.ArrayList;
 import java.util.List;
 
 @Component
@@ -21,8 +22,9 @@ public class RetryScheduler {
 
     @Scheduled(fixedDelay = 10000)
     public void retryNotification(){
-        List<Notification> notifications = notificationRepository.findByStatusAndNextRetryAtBefore(
-                NotificationStatus.FAILED,
+        List<NotificationStatus> statuses = List.of(NotificationStatus.FAILED, NotificationStatus.RATE_LIMITED);
+        List<Notification> notifications = notificationRepository.findByStatusInAndNextRetryAtBefore(
+                statuses,
                 Instant.now()
         );
         for(Notification notification:notifications){

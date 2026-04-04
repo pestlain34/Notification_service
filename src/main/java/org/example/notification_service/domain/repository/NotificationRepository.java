@@ -14,8 +14,8 @@ public interface NotificationRepository  extends JpaRepository<Notification, UUI
     List<Notification> findByEventId(String eventId);
     List<Notification> findByStatus(NotificationStatus status);
     List<Notification> findByEventIdAndStatus(String eventId, NotificationStatus status);
-    List<Notification> findByStatusAndNextRetryAtBefore(
-            NotificationStatus status, Instant now
+    List<Notification> findByStatusInAndNextRetryAtBefore(
+            List<NotificationStatus> status, Instant now
     );
 
 

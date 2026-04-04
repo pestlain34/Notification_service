@@ -28,6 +28,7 @@ public class NotificationService {
     private final ChannelRouter channelRouter;
     private final DeliveryLogService deliveryLogService;
     private final NotificationMapper notificationMapper;
+    private  final RateLimitService rateLimitService;
     @Value("${notification.retry.base-delay-seconds}")
     private long baseDelay;
     public NotificationResponse processNotification(NotificationEvent event){
@@ -50,6 +51,12 @@ public class NotificationService {
                 .maxRetries(event.getMaxRetries())
                 .build();
         notificationRepository.save(notification);
+        if(!rateLimitService.isAllowed(notification.getChannel())){
+            notification.setStatus(NotificationStatus.RATE_LIMITED);
+            notification.setNextRetryAt(Instant.now().plusSeconds(60));
+            notificationRepository.save(notification);
+            return notificationMapper.toResponse(notification);
+        }
         NotificationSender notificationSender = channelRouter.dispatch(notification);
         long start = System.currentTimeMillis();
         try{

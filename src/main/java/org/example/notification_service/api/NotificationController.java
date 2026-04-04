@@ -1,5 +1,6 @@
 package org.example.notification_service.api;
 
+import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.notification_service.dto.event.NotificationEvent;
@@ -15,6 +16,10 @@ import java.util.UUID;
 @RestController
 @RequiredArgsConstructor
 @RequestMapping("/api/v1/notifications")
+@Tag(
+        name= "Notifications",
+        description = "Управление уведомлениями"
+)
 public class NotificationController {
     private final NotificationService notificationService;
     @PostMapping
