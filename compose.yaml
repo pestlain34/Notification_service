@@ -28,10 +28,27 @@ services:
     environment:
       KAFKA_BROKER_ID: 1
       KAFKA_ZOOKEEPER_CONNECT: zookeeper:${ZOOKEEPER_PORT}
-      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://kafka:9092
       KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
       KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+  mailpit:
+    image: axllent/mailpit
+    ports:
+      - "${MAIL_PORT}:1025"
+      - "${WEB_PORT}:8025"
+  app:
+    build: .
+    depends_on: [postgres, redis, kafka, mailpit]
+    environment:
+      SPRING_DATASOURCE_URL: "${SPRING_DATASOURCE_URL}"
+      SPRING_DATASOURCE_USERNAME: "${SPRING_DATASOURCE_USERNAME}"
+      SPRING_DATASOURCE_PASSWORD: "${SPRING_DATASOURCE_PASSWORD}"
+      SPRING_KAFKA_BOOTSTRAP_SERVERS: "${SPRING_KAFKA_BOOTSTRAP_SERVERS}"
+      SPRING_DATA_REDIS_HOST: "${SPRING_DATA_REDIS_HOST}"
+      SPRING_MAIL_HOST: "${SPRING_MAIL_HOST}"
 
+    ports:
+      - "8080:8080"
 volumes:
   postgres_data:
 

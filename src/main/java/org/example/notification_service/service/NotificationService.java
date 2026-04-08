@@ -1,6 +1,7 @@
 package org.example.notification_service.service;
 
 import lombok.RequiredArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import org.example.notification_service.channel.ChannelRouter;
 import org.example.notification_service.channel.NotificationSender;
 import org.example.notification_service.domain.model.Notification;
@@ -18,7 +19,7 @@ import org.springframework.stereotype.Service;
 
 import java.time.Instant;
 import java.util.UUID;
-
+@Slf4j
 @Service
 @RequiredArgsConstructor
 public class NotificationService {
@@ -67,6 +68,7 @@ public class NotificationService {
             notification.setNextRetryAt(Instant.now().plusSeconds(baseDelay));
             deliveryLogService.log(notification, notification.getChannel(), NotificationStatus.FAILED,notification.getRetryCount() + 1, e.getMessage(), System.currentTimeMillis() - start);
             notificationRepository.save(notification);
+            log.warn("Failed to send notification: {}", e.getMessage());
             return notificationMapper.toResponse(notification);
         }
         deliveryLogService.log(notification, notification.getChannel(), NotificationStatus.SENT,notification.getRetryCount() + 1, null, System.currentTimeMillis() - start);
